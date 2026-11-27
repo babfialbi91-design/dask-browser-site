@@ -7,81 +7,96 @@
 <meta name="description" content="متصفح DASK: متصفح ويندوز مستقل مبني على محرك Chromium (CEF) — حجب إعلانات ومتتبعات، نوافذ خاصة، تبويبات، وواجهة عربية أنيقة.">
 <style>
 :root{
-  --bg:#0b0c12;--panel:#14151f;--panel2:#1b1d2a;--border:#262a3a;
-  --text:#e8e9ee;--muted:#9aa0ad;--accent:#8b5cf6;--accent2:#6d28d9;
+  --bg:#000;--panel:#0a0a0a;--panel2:#101010;--border:#242424;
+  --text:#fff;--muted:#8a8a8a;--line:rgba(255,255,255,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* header */
+header{position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(0,0,0,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.05em}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:#fff;color:#000;display:grid;place-items:center;font-size:15px;font-weight:900}
+nav .links{display:flex;gap:22px;margin-inline-start:auto;color:var(--muted);font-size:14px}
+nav .links a{transition:color .2s}
+nav .links a:hover{color:#fff}
+.dl-mini{background:#fff;color:#000;padding:8px 20px;border-radius:10px;font-size:13px;font-weight:800;transition:.2s}
+.dl-mini:hover{background:transparent;color:#fff;outline:1px solid #fff}
 
 /* hero */
-header{position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(11,12,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-nav{display:flex;align-items:center;gap:22px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.04em}
-.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:15px;color:#fff}
-nav .links{display:flex;gap:20px;margin-inline-start:auto;color:var(--muted);font-size:14px}
-nav .links a:hover{color:var(--text)}
-.dl-mini{background:var(--accent);color:#fff;padding:8px 18px;border-radius:10px;font-size:13px;font-weight:700}
-.dl-mini:hover{filter:brightness(1.1)}
-
-.hero{position:relative;padding:150px 0 90px;text-align:center;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:-40%;background:
-  radial-gradient(600px 400px at 70% 10%,rgba(139,92,246,.28),transparent 65%),
-  radial-gradient(700px 450px at 20% 60%,rgba(59,130,246,.20),transparent 65%),
-  radial-gradient(500px 350px at 85% 80%,rgba(236,72,153,.14),transparent 65%);
+.hero{position:relative;padding:160px 0 80px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-30%;background:
+  radial-gradient(640px 380px at 50% -10%,rgba(255,255,255,.09),transparent 60%);
   z-index:-1}
-.hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.25}
-.hero h1 .grad{background:linear-gradient(120deg,#a78bfa,#8b5cf6 55%,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:640px;margin:18px auto 30px;color:var(--muted);font-size:17px}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--border);border-radius:30px;padding:6px 18px;margin-bottom:26px}
+.hero h1{font-size:clamp(36px,6.5vw,62px);font-weight:800;line-height:1.28;letter-spacing:-.01em}
+.hero h1 .w{color:#fff}
+.hero h1 .dim{color:#3c3c3c}
+.hero p{max-width:620px;margin:20px auto 34px;color:var(--muted);font-size:16.5px}
 .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--border);background:var(--panel);transition:.15s}
-.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:none;box-shadow:0 10px 30px rgba(139,92,246,.35)}
-.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn.ghost:hover{border-color:var(--accent);color:#fff}
-.hero .meta{margin-top:16px;color:var(--muted);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;border:1px solid var(--border);background:var(--panel);transition:.2s}
+.btn.primary{background:#fff;color:#000;border-color:#fff}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,255,255,.18)}
+.btn.ghost:hover{border-color:#fff;color:#fff}
+.hero .meta{margin-top:16px;color:#555;font-size:12.5px;letter-spacing:.06em}
 
-/* browser mock */
-.mock{margin:60px auto 0;max-width:900px;border-radius:16px;border:1px solid var(--border);background:var(--panel);box-shadow:0 30px 90px rgba(0,0,0,.5);overflow:hidden;text-align:right}
-.mock .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--border)}
-.mock .dot{width:11px;height:11px;border-radius:50%}
-.mock .tab{margin-inline-start:10px;background:var(--panel);border-radius:8px;padding:6px 18px;font-size:12px;color:var(--muted)}
-.mock .addr{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:6px 16px;font-size:12px;color:var(--muted);direction:ltr;text-align:left}
-.mock .view{height:300px;background:
-  radial-gradient(400px 250px at 75% 0%,rgba(139,92,246,.25),transparent 60%),
-  radial-gradient(350px 220px at 15% 80%,rgba(59,130,246,.18),transparent 60%),linear-gradient(165deg,#191627,#151b2e);
-  display:grid;place-items:center;color:#a78bfa;font-size:44px;font-weight:800;letter-spacing:.08em}
+/* app screenshot */
+.shot-wrap{margin:70px auto 0;max-width:940px;position:relative}
+.shot-wrap::before{content:'';position:absolute;inset:-60px;background:radial-gradient(500px 300px at 50% 40%,rgba(255,255,255,.10),transparent 70%);z-index:-1}
+.shot{width:100%;border-radius:14px;border:1px solid #2a2a2a;box-shadow:0 40px 120px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);display:block;transform:perspective(1400px) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot:hover{transform:perspective(1400px) rotateX(0)}
+
+/* marquee */
+.strip{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--panel)}
+.strip .inner{display:inline-block;animation:slide 26s linear infinite;color:#3a3a3a;font-weight:800;letter-spacing:.22em;font-size:13px}
+.strip b{color:#fff;margin:0 18px}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 
 /* sections */
-section{padding:80px 0}
-.sec-head{text-align:center;margin-bottom:46px}
-.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+section{padding:90px 0}
+.sec-head{text-align:center;margin-bottom:50px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+.sec-head h2 .dim{color:#3c3c3c}
 .sec-head p{color:var(--muted);margin-top:10px;max-width:560px;margin-inline:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:26px 22px;transition:.15s}
-.card:hover{transform:translateY(-4px);border-color:#3a3f52}
-.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(139,92,246,.15);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card{background:var(--panel);padding:30px 24px;transition:background .25s,transform .25s}
+.card:hover{background:var(--panel2);transform:translateZ(0) scale(1.015)}
+.card .num{font-size:12px;color:#3a3a3a;font-weight:800;letter-spacing:.15em;margin-bottom:14px}
 .card h3{font-size:16px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:13.5px}
 
-/* tech */
-.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.tech .t{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
-.tech .t b{color:var(--text);font-size:14px}
-.tech .t span{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
-.tech .badge{display:inline-block;font-size:11px;background:rgba(139,92,246,.18);color:#cbb8ff;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+/* tech rows */
+.tech{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.trow{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:22px 26px;border-bottom:1px solid var(--line);transition:background .2s;align-items:baseline}
+.trow:last-child{border-bottom:none}
+.trow:hover{background:var(--panel)}
+.trow .badge{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.trow b{font-size:14.5px}
+.trow span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 
 /* download */
-#download{text-align:center;background:linear-gradient(180deg,transparent,rgba(139,92,246,.06))}
-#download .rel-card{max-width:560px;margin:30px auto 0;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px}
+#download{text-align:center;background:
+  radial-gradient(700px 300px at 50% 120%,rgba(255,255,255,.07),transparent 70%)}
+#download .rel-card{max-width:560px;margin:34px auto 0;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:34px 30px;transition:.2s}
+#download .rel-card:hover{border-color:#3a3a3a}
 #download .ver{font-size:13px;color:var(--muted)}
-#download .rel-card .btn{margin-top:14px}
-#download .note{margin-top:14px;color:var(--muted);font-size:12px}
+#download .rel-card .btn{margin-top:18px}
+#download .note{margin-top:16px;color:#555;font-size:12px}
+.steps{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.steps .s{border:1px solid var(--line);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--muted)}
+.steps .s b{color:#fff}
 
-footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:#555;font-size:13px}
+footer .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a:hover{color:#fff}
 
-@media (max-width:640px){nav .links{display:none}}
+@media (max-width:640px){nav .links{display:none}.trow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -96,71 +111,85 @@ footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <h1>متصفح <span class="grad">DASK</span><br>سريع، خاص، وعربي أصلاً</h1>
-  <p>متصفح ويندوز مستقل مبني على محرك Chromium عبر CEF — يحجب الإعلانات والمتتبعات، يحترم خصوصيتك، ويعطيك واجهة عربية RTL بتصميم حديث.</p>
-  <div class="cta">
-    <a class="btn primary" id="dl-main" href="#download">
+  <div class="tag reveal">متصفح ويندوز مستقل · Chromium · بدون تتبع</div>
+  <h1 class="reveal"><span class="w">متصفح DASK</span><br><span class="dim">سريع، خاص، وعربي أصلاً.</span></h1>
+  <p class="reveal">مبني على محرك Chromium عبر CEF — يحجب الإعلانات والمتتبعات، يحترم خصوصيتك، ويعطيك واجهة عربية RTL بتصميم فخم أسود وأبيض.</p>
+  <div class="cta reveal">
+    <a class="btn primary" href="#download">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
       حمّل DASK Browser
     </a>
     <a class="btn ghost" href="#features">اكتشف الميزات</a>
   </div>
-  <div class="meta">ويندوز 10/11 · 64-بت · بدون تسجيل ولا بيانات تُجمع</div>
+  <div class="meta reveal">ويندوز 10/11 · 64-بت · لا يجمع أي بيانات</div>
 
-  <div class="mock">
-    <div class="bar">
-      <div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div>
-      <div class="tab">تبويب جديد</div>
-      <div class="addr">https://example.com</div>
-    </div>
-    <div class="view">DASK</div>
+  <div class="shot-wrap reveal">
+    <img class="shot" src="dask-app.png" alt="واجهة متصفح DASK — شريط تبويبات مدمج وصفحة تبويب جديد بخلفية طبيعية">
   </div>
 </div></div>
 
+<div class="strip"><div class="inner">
+  الخصوصية أولاً <b>◆</b> حجب إعلانات ومتتبعات <b>◆</b> نوافذ خاصة حقيقية <b>◆</b> عربي RTL أصلي <b>◆</b> مناظر طبيعية يومية <b>◆</b> لا تتبع <b>◆</b> Chromium <b>◆</b> تحديث تلقائي <b>◆</b>
+  الخصوصية أولاً <b>◆</b> حجب إعلانات ومتتبعات <b>◆</b> نوافذ خاصة حقيقية <b>◆</b> عربي RTL أصلي <b>◆</b> مناظر طبيعية يومية <b>◆</b> لا تتبع <b>◆</b> Chromium <b>◆</b> تحديث تلقائي <b>◆</b>
+</div></div>
+
 <section id="features"><div class="wrap">
-  <div class="sec-head"><h2>ماذا يقدّم لك DASK؟</h2><p>كل ما تحتاجه من متصفح، بدون تعقيد وبدون تجسس.</p></div>
+  <div class="sec-head reveal"><h2><span class="w">كل ما تحتاجه</span> <span class="dim">من متصفح.</span></h2><p>ميزات حقيقية تعمل — لا أزرار وهمية.</p></div>
   <div class="grid">
-    <div class="card"><div class="ic">🛡️</div><h3>حجب إعلانات ومتتبعات</h3><p>محرك فلترة شبكي مدمج بقواعد EasyList وغيرها، تحديث تلقائي واستثناءات لكل موقع.</p></div>
-    <div class="card"><div class="ic">🕵️</div><h3>نوافذ خاصة حقيقية</h3><p>نافذة خاصة بتصميم مميز لا تحفظ أي شيء: لا سجل، لا كوكيز تُكتب، لا جلسة تُخزّن.</p></div>
-    <div class="card"><div class="ic">🗂️</div><h3>تبويبات وملفات شخصية</h3><p>تبويبات سريعة، ملفات شخصية منفصلة، استعادة الجلسة، ومفضلة وسجل مع تحكم كامل.</p></div>
-    <div class="card"><div class="ic">🌌</div><h3>خلفيات مناظر طبيعية</h3><p>صفحة تبويب جديد بخلفيات طبيعية متغيرة يومياً، وثيم داكن/فاتح و6 ألوان تختارها بنفسك.</p></div>
-    <div class="card"><div class="ic">🇸🇦</div><h3>عربي أولاً</h3><p>واجهة عربية RTL كاملة — حتى قائمة الكليك اليمين والقوائم الداخلية عربية وداكنة أنيقة.</p></div>
-    <div class="card"><div class="ic">⚡</div><h3>تطبيقات مواقع</h3><p>ثبّت أي موقع كتطبيق بنافذته الخاصة، واختصارات على سطح المكتب وقائمة ابدأ تفتح في DASK.</p></div>
-    <div class="card"><div class="ic">🔒</div><h3>خصوصية بلا مساومة</h3><p>لا كلمات مرور تُحفظ، لا تتبع، لا بيانات تُرسل لأي سيرفر. بياناتك في جهازك فقط.</p></div>
-    <div class="card"><div class="ic">🚀</div><h3>سرعة Chromium</h3><p>كل قوة محرك Chromium الحديث: توافق كامل مع الويب، DNS-over-HTTPS، وتحكم بالأذونات.</p></div>
+    <div class="card reveal"><div class="num">01</div><h3>حجب إعلانات ومتتبعات</h3><p>محرك فلترة شبكي مدمج بقواعد EasyList وغيرها، تحديث تلقائي واستثناءات لكل موقع.</p></div>
+    <div class="card reveal"><div class="num">02</div><h3>نوافذ خاصة حقيقية</h3><p>نافذة خاصة لا تحفظ أي شيء إطلاقاً: لا سجل، لا كوكيز تُكتب، ولا ملف جلسة يُلمس.</p></div>
+    <div class="card reveal"><div class="num">03</div><h3>تبويبات وملفات شخصية</h3><p>تبويبات سريعة، ملفات شخصية منفصلة، استعادة جلسة، ومفضلة وسجل بتحكم كامل.</p></div>
+    <div class="card reveal"><div class="num">04</div><h3>مناظر طبيعية يومية</h3><p>صفحة تبويب جديد بخلفيات طبيعية متغيرة يومياً — جبال، بحيرات، شفق قطبي، صحراء.</p></div>
+    <div class="card reveal"><div class="num">05</div><h3>عربي أولاً</h3><p>واجهة عربية RTL كاملة — حتى قائمة الكليك اليمين والقوائم الداخلية عربية أنيقة.</p></div>
+    <div class="card reveal"><div class="num">06</div><h3>تطبيقات مواقع</h3><p>ثبّت أي موقع كتطبيق بنافذته الخاصة في قائمة ابدأ وسطح المكتب — يفتح في DASK.</p></div>
+    <div class="card reveal"><div class="num">07</div><h3>خصوصية بلا مساومة</h3><p>لا تتبع، لا تجميع بيانات، لا سيرفرات. بياناتك في جهازك فقط وتحت سيطرتك.</p></div>
+    <div class="card reveal"><div class="num">08</div><h3>سرعة Chromium + كاش</h3><p>محرك Chromium حديث مع كاش HTTP مستمر، DNS-over-HTTPS، وتحكم دقيق بالأذونات.</p></div>
   </div>
 </div></section>
 
 <section id="tech"><div class="wrap">
-  <div class="sec-head"><h2>على ماذا يُبنى؟</h2><p>أساس تقني حقيقي — لا أطر جاهزة ولا اختصارات.</p></div>
-  <div class="tech">
-    <div class="t"><span class="badge">المحرك</span><b>Chromium عبر CEF</b><span>محرك Chromium الحديث (CEF 158) — نفس تقنية عرض الصفحات في المتصفحات الكبرى.</span></div>
-    <div class="t"><span class="badge">القلب</span><b>C++20 / Win32</b><span>عملية متصفح أصلية: نافذة Win32، تبويبات، جسر IPC آمن عبر CefMessageRouter.</span></div>
-    <div class="t"><span class="badge">الواجهة</span><b>React + TypeScript</b><span>شريط الأدوات، التبويبات والإعدادات واجهات React تعمل داخل CEF نفسه على نطاق dask.ui المحمي.</span></div>
-    <div class="t"><span class="badge">الفلاتر</span><b>محرك حجب مخصص</b><span>محرك فلترة شبكي مكتوب من الصفر بـ C++، يقرر الحجب على خيط IO بأمان.</span></div>
-    <div class="t"><span class="badge">التخزين</span><b>SQLite محلي</b><span>المفضلة والسجل والإعدادات في قاعدة محلية تحت سيطرتك، مع احتفاظ بحد أقصى قابل للضبط.</span></div>
-    <div class="t"><span class="badge">الأمان</span><b>Chromium sandbox مفعّل</b><span>عمليات فرعية معزولة، sandbox كامل، وقائمة طلبات IPC بيضاء صارمة.</span></div>
+  <div class="sec-head reveal"><h2><span class="w">على ماذا</span> <span class="dim">يُبنى؟</span></h2><p>أساس تقني حقيقي — لا أطر جاهزة ولا اختصارات.</p></div>
+  <div class="tech reveal">
+    <div class="trow"><div class="badge">المحرك</div><div><b>Chromium عبر CEF</b><span>محرك Chromium الحديث (CEF 158) — نفس تقنية عرض الصفحات في المتصفحات الكبرى.</span></div></div>
+    <div class="trow"><div class="badge">القلب</div><div><b>C++20 / Win32</b><span>عملية متصفح أصلية: نافذة Win32، تبويبات، جسر IPC آمن عبر CefMessageRouter.</span></div></div>
+    <div class="trow"><div class="badge">الواجهة</div><div><b>React + TypeScript</b><span>شريط الأدوات والتبويبات والإعدادات واجهات React تعمل داخل CEF على نطاق dask.ui المحمي.</span></div></div>
+    <div class="trow"><div class="badge">الفلاتر</div><div><b>محرك حجب مخصص</b><span>محرك فلترة شبكي مكتوب من الصفر بـ C++، يقرر الحجب على خيط IO بأمان.</span></div></div>
+    <div class="trow"><div class="badge">التخزين</div><div><b>SQLite محلي</b><span>المفضلة والسجل والإعدادات في قاعدة محلية تحت سيطرتك.</span></div></div>
+    <div class="trow"><div class="badge">التحديثات</div><div><b>تحديث تلقائي من GitHub</b><span>فحص مجهول مصادرَه مرة يومياً — بلا هوية ولا بيانات، رابط تحميل يظهر لك فقط.</span></div></div>
+    <div class="trow"><div class="badge">الأمان</div><div><b>Chromium sandbox مفعّل</b><span>عمليات فرعية معزولة، sandbox كامل، وقائمة طلبات IPC بيضاء صارمة.</span></div></div>
   </div>
 </div></section>
 
 <section id="download"><div class="wrap">
-  <div class="sec-head"><h2>حمّل DASK Browser</h2><p>مثبت رسمي من إصدارات GitHub — آخر إصدار دائماً.</p></div>
-  <div class="rel-card">
+  <div class="sec-head reveal"><h2><span class="w">حمّل</span> <span class="dim">DASK Browser</span></h2><p>مثبت رسمي من إصدارات GitHub — آخر إصدار دائماً.</p></div>
+  <div class="rel-card reveal">
     <div class="ver" id="rel-info">جاري جلب آخر إصدار…</div>
     <a class="btn primary" id="dl-btn" href="#" style="visibility:hidden">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
       <span id="dl-btn-text">تنزيل المثبت</span>
     </a>
-    <div class="note">بعد التثبيت ستجد أيقونة DASK على سطح المكتب — تفتح المتصفح مباشرة.</div>
+    <div class="steps">
+      <div class="s"><b>1.</b> نزّل المثبت</div>
+      <div class="s"><b>2.</b> ثبّته</div>
+      <div class="s"><b>3.</b> أيقونة على سطح المكتب تفتح المتصفح</div>
+    </div>
+    <div class="note">اختر لون ثيمك في أول تشغيل — يمكنك تخطي تسجيل الدخول بأمان.</div>
   </div>
 </div></section>
 
-<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+<footer><div class="wrap"><div class="f">
   <div>DASK Browser — متصفح يحترمك.</div>
-  <div><a href="https://github.com/babfialbi91-design/DASK-Browser" target="_blank" rel="noopener">GitHub</a></div>
-</div></footer>
+  <div><a href="https://github.com/babfialbi91-design/DASK-Browser" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/babfialbi91-design/DASK-Browser/releases" target="_blank" rel="noopener">الإصدارات</a></div>
+</div></div></footer>
 
 <script>
+// scroll reveal
+const io = new IntersectionObserver((es) => {
+  es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// latest release -> download link
 (async () => {
   const info = document.getElementById('rel-info');
   const btn = document.getElementById('dl-btn');
@@ -168,13 +197,12 @@ footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font
     const r = await fetch('https://api.github.com/repos/babfialbi91-design/DASK-Browser/releases/latest');
     if (!r.ok) throw 0;
     const rel = await r.json();
-    info.textContent = 'آخر إصدار: ' + rel.tag_name + (rel.published_at ? ' — ' + new Date(rel.published_at).toLocaleDateString('ar') : '');
+    info.textContent = 'آخر إصدار: ' + rel.tag_name;
     const asset = (rel.assets || []).find(a => /setup|installer/i.test(a.name)) || (rel.assets || [])[0];
     if (asset) { btn.href = asset.browser_download_url; btn.style.visibility = 'visible'; }
     else { info.textContent = 'تنزيل من صفحة الإصدارات'; btn.href = rel.html_url; btn.style.visibility = 'visible'; }
   } catch {
-    info.textContent = 'تعذر جلب الإصدار — زر صفحة الإصدارات';
-    btn.textContent = 'صفحة الإصدارات على GitHub';
+    info.textContent = 'تعذر جلب الإصدار — صفحة الإصدارات';
     btn.href = 'https://github.com/babfialbi91-design/DASK-Browser/releases';
     btn.style.visibility = 'visible';
   }
